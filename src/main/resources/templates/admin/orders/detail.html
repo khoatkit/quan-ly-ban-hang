@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head><title>Xử lý đơn hàng</title></head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="fw-bold mb-0">Đơn hàng <span class="text-primary" th:text="${order.orderCode}"></span></h3>
+            <small class="text-muted">Ngày đặt: <span th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}"></span></small>
+        </div>
+        <div class="d-flex gap-2">
+            <a th:if="${invoice != null}" th:href="@{/admin/invoices/{id}(id=${invoice.id})}" class="btn btn-outline-success">Xem hóa đơn</a>
+            <a th:href="@{/admin/orders}" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">Chi tiết sản phẩm</div>
+                <table class="table align-middle mb-0">
+                    <thead class="table-light"><tr><th>SKU</th><th>Sản phẩm</th><th class="text-end">Đơn giá</th><th class="text-center">SL</th><th class="text-end">Thành tiền</th></tr></thead>
+                    <tbody>
+                    <tr th:each="d : ${order.orderDetails}">
+                        <td><code th:text="${d.product.sku}"></code></td>
+                        <td th:text="${d.product.name}"></td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(d.unitPrice, 0, 'POINT', 0, 'COMMA')} + ' đ'"></td>
+                        <td class="text-center" th:text="${d.quantity}"></td>
+                        <td class="text-end fw-semibold" th:text="${#numbers.formatDecimal(d.lineTotal, 0, 'POINT', 0, 'COMMA')} + ' đ'"></td>
+                    </tr>
+                    </tbody>
+                    <tfoot class="table-light">
+                    <tr><td colspan="4" class="text-end">Tạm tính:</td><td class="text-end" th:text="${#numbers.formatDecimal(order.subtotal, 0, 'POINT', 0, 'COMMA')} + ' đ'"></td></tr>
+                    <tr><td colspan="4" class="text-end">Giảm giá:</td><td class="text-end text-danger" th:text="'-' + ${#numbers.formatDecimal(order.discountAmount, 0, 'POINT', 0, 'COMMA')} + ' đ'"></td></tr>
+                    <tr class="fs-5 fw-bold"><td colspan="4" class="text-end">Tổng tiền:</td><td class="text-end text-primary" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'POINT', 0, 'COMMA')} + ' đ'"></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-header bg-white fw-bold">Khách hàng</div>
+                <div class="card-body">
+                    <div class="fw-bold" th:text="${order.customer.fullName}"></div>
+                    <div class="text-muted" th:text="${order.customer.phone}"></div>
+                    <div class="text-muted" th:text="${order.shippingAddress}"></div>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">Cập nhật trạng thái đơn</div>
+                <div class="card-body">
+                    <div class="mb-3">Hiện tại: <span class="badge fs-6" th:classappend="${order.status.badgeClass}" th:text="${order.status.displayName}"></span></div>
+                    <form th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post" th:unless="${#sets.isEmpty(allowedNextStatuses)}">
+                        <div class="d-grid gap-2">
+                            <button th:each="nextStatus : ${allowedNextStatuses}" type="submit" name="status" th:value="${nextStatus}"
+                                    class="btn" th:classappend="${nextStatus.name() == 'CANCELLED'} ? 'btn-outline-danger' : 'btn-primary'"
+                                    th:text="'Chuyển sang: ' + ${nextStatus.displayName}"></button>
+                        </div>
+                    </form>
+                    <div th:if="${#sets.isEmpty(allowedNextStatuses)}" class="text-muted small">Đơn hàng đã ở trạng thái cuối cùng.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head><title>Quản lý Sản phẩm</title></head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">Quản lý Sản phẩm &amp; Tồn kho</h3>
+        <a th:href="@{/admin/products/add}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Thêm sản phẩm</a>
+    </div>
+
+    <form th:action="@{/admin/products}" method="get" class="card card-body shadow-sm border-0 mb-3">
+        <div class="row g-2">
+            <div class="col-md-5"><input type="text" name="keyword" th:value="${keyword}" class="form-control" placeholder="Tìm tên sản phẩm..."></div>
+            <div class="col-md-4">
+                <select name="categoryId" class="form-select">
+                    <option value="">-- Tất cả danh mục --</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${categoryId != null and categoryId == c.id}"></option>
+                </select>
+            </div>
+            <div class="col-md-3 d-grid"><button type="submit" class="btn btn-outline-primary"><i class="bi bi-search me-1"></i>Lọc</button></div>
+        </div>
+    </form>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr><th>Ảnh</th><th>SKU</th><th>Tên sản phẩm</th><th>Danh mục</th><th class="text-end">Giá bán</th><th class="text-center">Tồn kho</th><th class="text-end">Thao tác</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${productPage.content}">
+                    <td>
+                        <img th:if="${p.imageUrl != null and !p.imageUrl.isEmpty()}" th:src="@{${p.imageUrl}}" class="product-thumb" alt="">
+                        <div th:if="${p.imageUrl == null or p.imageUrl.isEmpty()}" class="product-thumb d-flex align-items-center justify-content-center text-muted"><i class="bi bi-image"></i></div>
+                    </td>
+                    <td><code th:text="${p.sku}"></code></td>
+                    <td class="fw-semibold" th:text="${p.name}"></td>
+                    <td th:text="${p.category.name}"></td>
+                    <td class="text-end fw-bold text-primary" th:text="${#numbers.formatDecimal(p.price, 0, 'POINT', 0, 'COMMA')} + ' đ'"></td>
+                    <td class="text-center">
+                        <span th:if="${p.stockQuantity == 0}" class="badge bg-danger">Hết hàng</span>
+                        <span th:if="${p.stockQuantity > 0 and p.stockQuantity <= 5}" class="badge bg-warning text-dark" th:text="${p.stockQuantity}"></span>
+                        <span th:if="${p.stockQuantity > 5}" class="badge bg-success" th:text="${p.stockQuantity}"></span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a th:href="@{/admin/products/edit/{id}(id=${p.id})}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form th:action="@{/admin/products/delete/{id}(id=${p.id})}" method="post" class="d-inline" onsubmit="return confirm('Ngừng kinh doanh sản phẩm này?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

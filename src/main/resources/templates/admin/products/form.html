@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head><title th:text="${pageTitle}">Sản phẩm</title></head>
+<body>
+<section layout:fragment="content">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white fw-bold" th:text="${pageTitle}"></div>
+        <div class="card-body">
+            <form th:action="@{/admin/products/save}" th:object="${product}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}">
+                <input type="hidden" th:field="*{imageUrl}">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Mã SKU *</label>
+                        <input type="text" th:field="*{sku}" class="form-control" th:classappend="${#fields.hasErrors('sku')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{sku}"></div>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">Tên sản phẩm *</label>
+                        <input type="text" th:field="*{name}" class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{name}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Danh mục *</label>
+                        <select th:field="*{category}" class="form-select" th:classappend="${#fields.hasErrors('category')} ? 'is-invalid'">
+                            <option value="">-- Chọn danh mục --</option>
+                            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{category}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Giá bán (VNĐ) *</label>
+                        <input type="number" step="1000" th:field="*{price}" class="form-control" th:classappend="${#fields.hasErrors('price')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{price}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Số lượng tồn kho *</label>
+                        <input type="number" th:field="*{stockQuantity}" class="form-control" th:classappend="${#fields.hasErrors('stockQuantity')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{stockQuantity}"></div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Hình ảnh sản phẩm</label>
+                        <input type="file" name="imageFile" accept="image/*" class="form-control">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Mô tả chi tiết</label>
+                        <textarea th:field="*{description}" rows="3" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a th:href="@{/admin/products}" class="btn btn-outline-secondary">Quay lại</a>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Lưu sản phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

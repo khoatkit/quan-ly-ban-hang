@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head><title>Tạo đơn tại quầy</title></head>
+<body>
+<section layout:fragment="content">
+    <h3 class="fw-bold mb-3">Tạo đơn hàng tại quầy</h3>
+    <form th:action="@{/admin/orders/create}" th:object="${orderRequest}" method="post" class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Khách hàng *</label>
+                    <select th:field="*{customerId}" class="form-select" required>
+                        <option value="">-- Chọn khách hàng --</option>
+                        <option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.fullName} + ' - ' + ${c.phone}"></option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phương thức thanh toán *</label>
+                    <select th:field="*{paymentMethod}" class="form-select">
+                        <option th:each="pm : ${paymentMethods}" th:value="${pm}" th:text="${pm.displayName}"></option>
+                    </select>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label">Địa chỉ giao hàng *</label>
+                    <input type="text" th:field="*{shippingAddress}" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Giảm giá (VNĐ)</label>
+                    <input type="number" step="1000" min="0" th:field="*{discountAmount}" class="form-control">
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold mb-0">Sản phẩm đặt mua</h6>
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="addItemRow()">+ Thêm dòng</button>
+            </div>
+            <div id="itemsContainer">
+                <div class="row g-2 mb-2 item-row">
+                    <div class="col-md-8">
+                        <select name="items[0].productId" class="form-select" required>
+                            <option value="">-- Chọn sản phẩm --</option>
+                            <option th:each="p : ${products}" th:value="${p.id}"
+                                    th:text="${p.sku} + ' - ' + ${p.name} + ' (Tồn: ' + ${p.stockQuantity} + ' | ' + ${#numbers.formatDecimal(p.price, 0, 'POINT', 0, 'COMMA')} + 'đ)'"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-3"><input type="number" name="items[0].quantity" min="1" value="1" class="form-control" required></div>
+                    <div class="col-md-1 d-grid"><button type="button" class="btn btn-outline-danger" onclick="removeItemRow(this)">&times;</button></div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a th:href="@{/admin/orders}" class="btn btn-outline-secondary">Hủy</a>
+                <button type="submit" class="btn btn-success">Tạo đơn &amp; Xuất hóa đơn</button>
+            </div>
+        </div>
+    </form>
+    <script>
+        let rowIdx = 1;
+        function addItemRow() {
+            const c = document.getElementById('itemsContainer');
+            const r = c.querySelector('.item-row').cloneNode(true);
+            r.querySelector('select').name = `items[${rowIdx}].productId`;
+            r.querySelector('select').selectedIndex = 0;
+            r.querySelector('input').name = `items[${rowIdx}].quantity`;
+            r.querySelector('input').value = 1;
+            c.appendChild(r);
+            rowIdx++;
+        }
+        function removeItemRow(btn) {
+            const c = document.getElementById('itemsContainer');
+            if (c.querySelectorAll('.item-row').length > 1) btn.closest('.item-row').remove();
+        }
+    </script>
+</section>
+</body>
+</html>

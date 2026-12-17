@@ -1,0 +1,38 @@
+databases:
+  - name: sales-management-db
+    databaseName: sales_management_db
+    user: sales_user
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: quan-ly-ban-hang-cos141
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: PGHOST
+        fromDatabase:
+          name: sales-management-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: sales-management-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: sales-management-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: sales-management-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: sales-management-db
+          property: password
+      - key: SPRING_THYMELEAF_CACHE
+        value: "true"

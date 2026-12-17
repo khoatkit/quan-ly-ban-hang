@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <title>Quản lý Danh mục</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0"><i class="bi bi-tags me-2 text-primary"></i>Quản lý Danh mục Sản phẩm</h4>
+        <a th:href="@{/admin/categories/add}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Thêm danh mục
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th style="width: 80px;">ID</th>
+                    <th>Tên danh mục</th>
+                    <th>Mô tả</th>
+                    <th class="text-end" style="width: 180px;">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${categories}">
+                    <td th:text="${c.id}"></td>
+                    <td class="fw-semibold" th:text="${c.name}"></td>
+                    <td class="text-muted" th:text="${c.description}"></td>
+                    <td class="text-end">
+                        <a th:href="@{/admin/categories/edit/{id}(id=${c.id})}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-pencil"></i> Sửa
+                        </a>
+                        <form th:action="@{/admin/categories/delete/{id}(id=${c.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('Xác nhận xóa danh mục này?');">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-trash"></i> Xóa
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${categories.empty}">
+                    <td colspan="4" class="text-center text-muted py-4">Chưa có danh mục nào.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

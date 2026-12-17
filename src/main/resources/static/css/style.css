@@ -1,0 +1,83 @@
+body {
+    background-color: #f5f7fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main {
+    flex: 1;
+}
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+.product-card {
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    overflow: hidden;
+}
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.product-card-img {
+    height: 180px;
+    object-fit: cover;
+    background-color: #eef2f6;
+}
+.product-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #e9ecef;
+}
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+.admin-sidebar {
+    width: 245px;
+    background-color: #1e293b;
+    color: #e2e8f0;
+    flex-shrink: 0;
+}
+.admin-sidebar .nav-link {
+    color: #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+}
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    background-color: #334155;
+    color: #ffffff;
+}
+.admin-content {
+    flex: 1;
+    min-width: 0;
+    background-color: #f5f7fa;
+}
+.stat-card {
+    border: none;
+    border-radius: 12px;
+}
+.invoice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+@media print {
+    .no-print, nav, footer, .admin-sidebar {
+        display: none !important;
+    }
+    body, .admin-content {
+        background: #fff !important;
+    }
+    .invoice-box {
+        box-shadow: none;
+        padding: 0;
+    }
+}

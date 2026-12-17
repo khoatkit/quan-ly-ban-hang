@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title th:text="${product.name}">Chi tiết sản phẩm</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb bg-white px-3 py-2 rounded-3 border shadow-sm small mb-0">
+            <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none">Cửa hàng</a></li>
+            <li class="breadcrumb-item" th:if="${product.category != null}">
+                <a th:href="@{/(categoryId=${product.category.id})}" class="text-decoration-none"
+                   th:text="${product.category.name}"></a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="${product.name}"></li>
+        </ol>
+    </nav>
+
+    <!-- Chi tiết sản phẩm -->
+    <div class="bg-white rounded-3 p-4 shadow-sm border mb-4">
+        <div class="row g-4 align-items-start">
+            <div class="col-md-5">
+                <div class="border rounded-3 overflow-hidden bg-light d-flex align-items-center justify-content-center"
+                     style="min-height: 360px;">
+                    <img th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
+                         th:src="@{${product.imageUrl}}" th:alt="${product.name}"
+                         class="img-fluid" style="max-height: 420px; object-fit: contain;">
+                    <div th:if="${product.imageUrl == null or product.imageUrl.isEmpty()}"
+                         class="text-muted text-center p-5">
+                        <i class="bi bi-image display-1"></i>
+                        <p class="mt-2 mb-0 small">Chưa có hình ảnh</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle"
+                          th:if="${product.category != null}" th:text="${product.category.name}"></span>
+                    <span class="badge bg-light text-secondary border"
+                          th:text="'SKU: ' + ${product.sku}"></span>
+                    <span th:if="${product.stockQuantity > 5}" class="badge bg-success">
+                        <i class="bi bi-check-circle me-1"></i>Còn hàng (<span th:text="${product.stockQuantity}"></span>)
+                    </span>
+                    <span th:if="${product.stockQuantity > 0 and product.stockQuantity <= 5}" class="badge bg-warning text-dark">
+                        <i class="bi bi-exclamation-circle me-1"></i>Sắp hết (còn <span th:text="${product.stockQuantity}"></span>)
+                    </span>
+                    <span th:if="${product.stockQuantity == 0}" class="badge bg-danger">
+                        <i class="bi bi-x-circle me-1"></i>Tạm hết hàng
+                    </span>
+                </div>
+
+                <h2 class="fw-bold mb-3" th:text="${product.name}">Tên sản phẩm</h2>
+
+                <div class="fs-3 fw-bold text-primary mb-3"
+                     th:text="${#numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA')} + ' đ'"></div>
+
+                <div class="mb-4">
+                    <h6 class="fw-semibold text-uppercase text-muted small mb-2">Mô tả sản phẩm</h6>
+                    <p class="text-body mb-0" style="white-space: pre-line;"
+                       th:text="${product.description != null and !product.description.isEmpty() ? product.description : 'Chưa có mô tả chi tiết cho sản phẩm này.'}"></p>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Chọn số lượng và thêm vào giỏ -->
+                <div th:if="${product.stockQuantity > 0}">
+                    <form th:action="@{/cart/add/{id}(id=${product.id})}" method="post" class="row g-3 align-items-end">
+                        <div class="col-sm-4 col-md-3">
+                            <label for="qtyInput" class="form-label small fw-semibold mb-1">Số lượng</label>
+                            <input id="qtyInput" type="number" name="quantity" value="1" min="1"
+                                   th:max="${product.stockQuantity}" class="form-control text-center">
+                        </div>
+                        <div class="col-sm-8 col-md-9 d-flex flex-wrap gap-2">
+                            <button type="submit" name="redirectUrl" th:value="@{/products/{id}(id=${product.id})}" class="btn btn-primary px-4">
+                                <i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ hàng
+                            </button>
+                            <button type="submit" name="redirectUrl" value="/cart" class="btn btn-outline-primary px-4">
+                                <i class="bi bi-lightning-charge me-1"></i>Mua ngay
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div th:if="${product.stockQuantity == 0}" class="alert alert-secondary mb-0">
+                    <i class="bi bi-info-circle me-2"></i>Sản phẩm hiện đang tạm hết hàng. Vui lòng quay lại sau hoặc xem các sản phẩm tương tự bên dưới.
+                </div>
+
+                <div class="mt-4">
+                    <a th:href="@{/}" class="btn btn-link text-decoration-none px-0">
+                        <i class="bi bi-arrow-left me-1"></i>Quay lại danh sách sản phẩm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sản phẩm liên quan -->
+    <div th:if="${relatedProducts != null and !relatedProducts.isEmpty()}" class="mt-4">
+        <h5 class="fw-bold mb-3">Sản phẩm cùng danh mục</h5>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3" th:each="rp : ${relatedProducts}">
+                <div class="card product-card h-100 bg-white">
+                    <a th:href="@{/products/{id}(id=${rp.id})}" class="text-decoration-none">
+                        <img th:if="${rp.imageUrl != null and !rp.imageUrl.isEmpty()}" th:src="@{${rp.imageUrl}}"
+                             th:alt="${rp.name}" class="card-img-top product-card-img">
+                        <div th:if="${rp.imageUrl == null or rp.imageUrl.isEmpty()}"
+                             class="product-card-img bg-light d-flex align-items-center justify-content-center text-muted">
+                            <i class="bi bi-image fs-1"></i>
+                        </div>
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <a th:href="@{/products/{id}(id=${rp.id})}"
+                           class="text-decoration-none text-dark fw-semibold mb-1" th:text="${rp.name}"></a>
+                        <div class="text-primary fw-bold mt-auto mb-2"
+                             th:text="${#numbers.formatDecimal(rp.price, 0, 'POINT', 0, 'COMMA')} + ' đ'"></div>
+                        <a th:href="@{/products/{id}(id=${rp.id})}" class="btn btn-outline-primary btn-sm w-100">
+                            Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

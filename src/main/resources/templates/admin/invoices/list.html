@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head><title>Quản lý Hóa đơn</title></head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">Quản lý Hóa đơn</h3>
+        <form th:action="@{/admin/invoices}" method="get">
+            <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="">-- Tất cả trạng thái --</option>
+                <option th:each="s : ${paymentStatuses}" th:value="${s}" th:text="${s.displayName}" th:selected="${selectedStatus == s}"></option>
+            </select>
+        </form>
+    </div>
+    <div class="card shadow-sm border-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Số HĐ</th><th>Mã đơn</th><th>Khách hàng</th><th>Ngày xuất</th><th class="text-end">Tổng (VAT)</th><th>Trạng thái</th><th class="text-end">Xem</th></tr></thead>
+            <tbody>
+            <tr th:each="inv : ${invoicePage.content}">
+                <td class="fw-bold" th:text="${inv.invoiceNumber}"></td>
+                <td><a th:href="@{/admin/orders/{id}(id=${inv.order.id})}" th:text="${inv.order.orderCode}"></a></td>
+                <td th:text="${inv.order.customer.fullName}"></td>
+                <td th:text="${#temporals.format(inv.issuedDate, 'dd/MM/yyyy HH:mm')}"></td>
+                <td class="text-end fw-bold text-primary" th:text="${#numbers.formatDecimal(inv.totalAmount, 0, 'POINT', 0, 'COMMA')} + ' đ'"></td>
+                <td><span class="badge" th:classappend="${inv.paymentStatus.badgeClass}" th:text="${inv.paymentStatus.displayName}"></span></td>
+                <td class="text-end"><a th:href="@{/admin/invoices/{id}(id=${inv.id})}" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

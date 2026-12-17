@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Đăng nhập</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold text-center mb-3"><i class="bi bi-shield-lock text-primary me-1"></i>Đăng nhập</h4>
+
+                    <div th:if="${param.error}" class="alert alert-danger py-2">
+                        Tên đăng nhập hoặc mật khẩu không chính xác.
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-info py-2">
+                        Bạn đã đăng xuất thành công.
+                    </div>
+
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Tên đăng nhập</label>
+                            <input type="text" name="username" class="form-control" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mật khẩu</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <span class="text-muted small">Chưa có tài khoản?</span>
+                        <a th:href="@{/register}" class="small text-decoration-none">Đăng ký ngay</a>
+                    </div>
+
+                    <div class="alert alert-light border mt-4 mb-0 small">
+                        <strong>Tài khoản mẫu:</strong><br>
+                        &bull; Bán hàng / Quản trị: <code>admin</code> / <code>admin123</code> (tự động vào <code>/admin</code>)<br>
+                        &bull; Khách hàng: <code>user</code> / <code>user123</code> (vào cửa hàng <code>/</code>)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

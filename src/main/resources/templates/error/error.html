@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Đã xảy ra lỗi</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="text-center py-5">
+        <i class="bi bi-exclamation-octagon display-1 text-danger"></i>
+        <h4 class="fw-bold mt-3">Hệ thống gặp sự cố tạm thời</h4>
+        <p class="text-muted mb-4"
+           th:text="${message != null ? message : 'Vui lòng thử lại sau hoặc quay về trang chủ.'}"></p>
+        <a th:href="@{/}" class="btn btn-primary px-4"><i class="bi bi-house me-1"></i>Quay về Cửa hàng</a>
+    </div>
+</section>
+</body>
+</html>

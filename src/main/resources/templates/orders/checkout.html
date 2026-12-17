@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Thanh toán &amp; Đặt hàng</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <h3 class="fw-bold mb-3"><i class="bi bi-bag-check text-primary me-2"></i>Xác nhận Đặt hàng</h3>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">Thông tin giao hàng &amp; thanh toán</div>
+                <div class="card-body">
+                    <form th:action="@{/orders/checkout}" th:object="${checkoutRequest}" method="post">
+                        <input type="hidden" th:field="*{customerId}">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Họ tên người nhận *</label>
+                                <input type="text" th:field="*{customerName}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('customerName')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{customerName}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Số điện thoại *</label>
+                                <input type="text" th:field="*{customerPhone}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('customerPhone')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{customerPhone}"></div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Email</label>
+                                <input type="email" th:field="*{customerEmail}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('customerEmail')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{customerEmail}"></div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Địa chỉ giao hàng *</label>
+                                <input type="text" th:field="*{shippingAddress}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('shippingAddress')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{shippingAddress}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phương thức thanh toán *</label>
+                                <select th:field="*{paymentMethod}" class="form-select">
+                                    <option th:each="pm : ${paymentMethods}" th:value="${pm}" th:text="${pm.displayName}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Ghi chú giao hàng</label>
+                                <input type="text" th:field="*{note}" class="form-control" placeholder="VD: Giao giờ hành chính">
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <a th:href="@{/cart}" class="btn btn-outline-secondary">Quay lại giỏ hàng</a>
+                            <button type="submit" class="btn btn-success px-4">
+                                <i class="bi bi-check2-circle me-1"></i>Xác nhận đặt hàng
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">Tóm tắt đơn hàng</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between" th:each="item : ${cartItems}">
+                        <div>
+                            <div class="fw-semibold" th:text="${item.productName}"></div>
+                            <small class="text-muted"
+                                   th:text="${item.quantity} + ' x ' + ${#numbers.formatDecimal(item.price, 0, 'POINT', 0, 'COMMA')} + ' đ'"></small>
+                        </div>
+                        <span class="fw-semibold"
+                              th:text="${#numbers.formatDecimal(item.lineTotal, 0, 'POINT', 0, 'COMMA')} + ' đ'"></span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between bg-light fs-5">
+                        <strong>Tạm tính</strong>
+                        <strong class="text-primary"
+                                th:text="${#numbers.formatDecimal(totalAmount, 0, 'POINT', 0, 'COMMA')} + ' đ'"></strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

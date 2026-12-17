@@ -8,7 +8,7 @@ databases:
 
 services:
   - type: web
-    name: quan-ly-ban-hang-cos141
+    name: j2ee-quan-ly-ban-hang
     runtime: docker
     plan: free
     region: singapore

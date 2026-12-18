@@ -85,7 +85,7 @@ public class DataSeeder implements CommandLineRunner {
             List<Product> products = List.of(
                 Product.builder()
                             .sku("LP-001")
-                            .imageUrl("https://placehold.co/800x800?text=MacBook+Air+M3+13+16GB/256GB")
+                            .imageUrl("https://placehold.co/800x800?text=MacBook+Air+M3")
                             .name("MacBook Air M3 13 inch 16GB/256GB")
                             .price(new BigDecimal("27990000"))
                             .stockQuantity(12)
@@ -93,7 +93,7 @@ public class DataSeeder implements CommandLineRunner {
                             .category(laptop).build(),
                     Product.builder()
                             .sku("LP-002")
-                            .imageUrl("https://placehold.co/800x800?text=Dell+XPS+13+9340+Core+Ultra+7")
+                            .imageUrl("https://placehold.co/800x800?text=Dell+XPS+13")
                             .name("Dell XPS 13 9340 Intel Core Ultra 7")
                             .price(new BigDecimal("35490000"))
                             .stockQuantity(5)
@@ -101,7 +101,7 @@ public class DataSeeder implements CommandLineRunner {
                             .category(laptop).build(),
                     Product.builder()
                             .sku("LP-003")
-                            .imageUrl("https://placehold.co/800x800?text=ASUS+ROG+Strix+G16+RTX+4060")
+                            .imageUrl("https://placehold.co/800x800?text=ASUS+ROG+Strix")
                             .name("ASUS ROG Strix G16 RTX 4060")
                             .price(new BigDecimal("32990000"))
                             .stockQuantity(4)
@@ -109,7 +109,7 @@ public class DataSeeder implements CommandLineRunner {
                             .category(laptop).build(),
                     Product.builder()
                             .sku("DT-001")
-                            .imageUrl("https://placehold.co/800x800?text=iPhone+16+Pro+256GB+Titan+Sa+Mac")     
+                            .imageUrl("https://placehold.co/800x800?text=iPhone+16+Pro")
                             .name("iPhone 16 Pro 256GB Titan Sa Mạc")
                             .price(new BigDecimal("31990000"))
                             .stockQuantity(18)
@@ -117,7 +117,7 @@ public class DataSeeder implements CommandLineRunner {
                             .category(phone).build(),
                     Product.builder()
                             .sku("DT-002")
-                            .imageUrl("https://placehold.co/800x800?text=Samsung+Galaxy+S24+Ultra+256GB")       
+                            .imageUrl("https://placehold.co/800x800?text=Samsung+S24+Ultra")
                             .name("Samsung Galaxy S24 Ultra 256GB")
                             .price(new BigDecimal("26990000"))
                             .stockQuantity(9)
@@ -125,7 +125,7 @@ public class DataSeeder implements CommandLineRunner {
                             .category(phone).build(),
                     Product.builder()
                             .sku("DT-003")
-                            .imageUrl("https://placehold.co/800x800?text=Xiaomi+14T+Pro+12GB/512GB")
+                            .imageUrl("https://placehold.co/800x800?text=Xiaomi+14T+Pro")
                             .name("Xiaomi 14T Pro 12GB/512GB")
                             .price(new BigDecimal("16990000"))
                             .stockQuantity(15)
@@ -141,7 +141,7 @@ public class DataSeeder implements CommandLineRunner {
                             .category(accessory).build(),
                     Product.builder()
                             .sku("PK-002")
-                            .imageUrl("https://placehold.co/800x800?text=Keychron+K2+Pro+QMK/VIA")
+                            .imageUrl("https://placehold.co/800x800?text=Keychron+K2+Pro")
                             .name("Bàn phím cơ Keychron K2 Pro QMK/VIA")
                             .price(new BigDecimal("2650000"))
                             .stockQuantity(3)
@@ -157,7 +157,7 @@ public class DataSeeder implements CommandLineRunner {
                             .category(accessory).build(),
                     Product.builder()
                             .sku("MH-001")
-                            .imageUrl("https://placehold.co/800x800?text=Màn+hình+Dell+UltraSharp+U2724D+27+inch+2K")
+                            .imageUrl("https://placehold.co/800x800?text=Dell+UltraSharp")
                             .name("Màn hình Dell UltraSharp U2724D 27 inch 2K")
                             .price(new BigDecimal("9890000"))
                             .stockQuantity(7)
@@ -165,7 +165,7 @@ public class DataSeeder implements CommandLineRunner {
                             .category(monitor).build(),
                     Product.builder()
                             .sku("MH-002")
-                            .imageUrl("https://placehold.co/800x800?text=Màn+hình+LG+UltraGear+27GS75Q+180Hz")
+                            .imageUrl("https://placehold.co/800x800?text=LG+UltraGear")
                             .name("Màn hình LG UltraGear 27GS75Q 180Hz")
                             .price(new BigDecimal("6490000"))
                             .stockQuantity(2)
@@ -173,7 +173,7 @@ public class DataSeeder implements CommandLineRunner {
                             .category(monitor).build(),
                     Product.builder()
                             .sku("PK-004")
-                            .imageUrl("https://placehold.co/800x800?text=Ổ+cứng+SSD+di+động+Samsung+T7+Shield+1TB")
+                            .imageUrl("https://placehold.co/800x800?text=Samsung+T7+Shield")
                             .name("Ổ cứng SSD di động Samsung T7 Shield 1TB")
                             .price(new BigDecimal("2890000"))
                             .stockQuantity(0)
